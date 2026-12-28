@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Interactive Sync Honors `--dry-run` (#148)**: Updated `sync_cmd` (`src/buttress/cli/commands/sync_cmd.py`) to pass `--dry-run` through to `apply_sync()` in `--interactive` mode instead of a hardcoded `dry_run=False`, so accepted proposals are previewed without modifying the configuration file, with a regression test in `tests/unit/test_tach_parity_features.py`.
 - **Grimp Dependency Edge Direction (#142)**: Corrected `GrimpAdapter._convert_grimp_graph()` to preserve direct, forward import relationships and accurate import-site metadata instead of generating reversed, transitive edges.
 - **Multi-Alias Dotted Import Remediation (#145)**: Corrected alias selection to prioritize exact dotted module matches when multiple imports share a root package, ensuring import removal, TYPE_CHECKING wrapping, and lazy import deferral modify only the intended alias. Added regression tests for all three operations.
+- **Requirements File Parsing (#196)**: `ManifestParser` (`src/buttress/analysis/manifest_parser.py`) now detects development files by whole words in the file name, so `requirements-scientific.txt` or `requirements-latest.txt` count as production dependencies. It also accepts per-requirement options such as `--hash`, tab-separated inline comments, and backslash line continuations as written by `pip-compile`, `uv export`, and `poetry export`, with regression tests in `tests/unit/test_external_manifest_validation.py`.
 
 ## [0.3.0] - 2026-12-27
 
