@@ -44,9 +44,12 @@ _FILE_NAME_WORD_SEPARATOR_RE = re.compile(r"requirements?|[^a-z]+")
 # Like in pip, "#" only starts an inline comment after whitespace
 _INLINE_COMMENT_RE = re.compile(r"\s#.*", re.DOTALL)
 
-# Options that pip accepts after a requirement in a requirements file
+# Options that pip accepts after a requirement in a requirements file.
+# Anchor to the end so unknown trailing options or extra tokens still fail parsing.
+_REQ_OPTION_VALUE = r"""(?:"[^"]*"|'[^']*'|\S+)"""
 _REQUIREMENT_OPTIONS_RE = re.compile(
-    r"\s(?:--(?:hash|global-option|config-settings?)(?=[\s=])|-C).*", re.DOTALL
+    rf"(?:\s+(?:--(?:hash|global-option|config-settings?)(?:=| +|\t+){_REQ_OPTION_VALUE}"
+    rf"|-C(?:[ \t]*{_REQ_OPTION_VALUE})))+\s*$"
 )
 
 # Known distribution name -> top-level import package names
@@ -555,7 +558,7 @@ class ManifestParser:
             return None
 
         clean = _INLINE_COMMENT_RE.sub("", clean)
-        if manifest_path.suffix not in {".toml", ".cfg"}:
+        if manifest_path.suffix.lower() not in {".toml", ".cfg"}:
             clean = _REQUIREMENT_OPTIONS_RE.sub("", clean)
         clean = clean.strip()
 

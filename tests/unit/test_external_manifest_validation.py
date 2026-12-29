@@ -437,11 +437,16 @@ dependencies = [
         ("file_name", "content"),
         [
             ("requirements.txt", "requests --unknown=1\n"),
+            ("requirements.txt", "requests==2.31.0 --hash=sha256:abcdef --unknown=1\n"),
+            ("requirements.txt", "requests==2.31.0 --hash=sha256:abcdef click\n"),
+            ("requirements.txt", "requests==2.31.0 --hash=\n"),
             ("requirements.txt", "requests>>=2 --hash=sha256:abcdef\n"),
             ("requirements.txt", "requests#comment\n"),
             ("requirements.txt", "-r # base.txt\n"),
             ("pyproject.toml", '[project]\ndependencies = ["requests --hash=sha256:abcdef"]\n'),
+            ("PYPROJECT.TOML", '[project]\ndependencies = ["requests --hash=sha256:abcdef"]\n'),
             ("setup.cfg", "[options]\ninstall_requires =\n    requests --hash=sha256:abcdef\n"),
+            ("SETUP.CFG", "[options]\ninstall_requires =\n    requests --hash=sha256:abcdef\n"),
         ],
     )
     def test_unsupported_requirement_options_are_still_rejected(
